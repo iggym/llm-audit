@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Cost and Reliability Audit | Iggy Mwangi</title>
+<meta name="description" content="A fixed-price, 48-hour audit of your production LLM pipeline: where the spend goes, why answers go wrong, and the ranked fixes.">
+<link rel="icon" href="assets/icon.svg">
+<style>
+  :root {
+    --bg: #fbfaf8; --ink: #17171a; --muted: #5d5d66; --line: #e4e2dd;
+    --card: #ffffff; --accent: #dc2626; --accent-ink: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121214; --ink: #f1f0ee; --muted: #a3a2a8; --line: #2b2b30; --card: #1a1a1d; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 56px 22px 80px; }
+  .who { color: var(--muted); font-size: 15px; margin: 0 0 28px; }
+  h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 18px; }
+  h2 { font-size: 21px; margin: 48px 0 12px; letter-spacing: -0.01em; }
+  p { margin: 0 0 14px; }
+  .lede { font-size: 19px; color: var(--muted); }
+  ul { padding-left: 20px; margin: 0 0 14px; }
+  li { margin-bottom: 6px; }
+  .proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 32px 0 0; }
+  .proof div { border-top: 2px solid var(--ink); padding-top: 10px; }
+  .proof b { display: block; font-size: 26px; letter-spacing: -0.02em; }
+  .proof span { color: var(--muted); font-size: 14px; line-height: 1.35; display: block; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .plan { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; }
+  .plan.main { border-color: var(--ink); }
+  .plan h3 { margin: 0 0 2px; font-size: 18px; }
+  .price { font-size: 34px; font-weight: 650; letter-spacing: -0.02em; margin: 6px 0 2px; }
+  .plan small { color: var(--muted); display: block; margin-bottom: 12px; }
+  .plan ul { font-size: 15.5px; flex: 1; }
+  .btn {
+    display: block; text-align: center; text-decoration: none; font-weight: 600;
+    padding: 13px 16px; border-radius: 9px; margin-top: 10px;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  .btn.alt { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; padding-left: 38px; position: relative; margin-bottom: 12px; }
+  .steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px;
+    border-radius: 50%; border: 1px solid var(--ink); font-size: 14px; font-weight: 600;
+    display: grid; place-items: center;
+  }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  a { color: inherit; }
+  @media (max-width: 600px) { .plans, .proof { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="who">Iggy Mwangi · AI systems architect</p>
+
+  <h1>Your LLM bill is too high and your answers are wrong too often. I'll show you why in 48 hours.</h1>
+  <p class="lede">A fixed-price audit of one production LLM or RAG pipeline. You get a written report with the fixes ranked by how much they save, and a call to walk through it.</p>
+
+  <div class="proof">
+    <div><b>27%</b><span>LLM spend cut in production at VynixAI</span></div>
+    <div><b>38%</b><span>fewer RAG hallucinations on the same system</span></div>
+    <div><b>25+ yrs</b><span>building distributed systems, about 85 projects shipped</span></div>
+  </div>
+
+  <h2>Pick one</h2>
+  <div class="plans">
+    <div class="plan main">
+      <h3>48-hour audit</h3>
+      <div class="price">$2,000</div>
+      <small>Fixed price, paid upfront. Report within 48 hours of access.</small>
+      <ul>
+        <li>Spend broken down by route, model and prompt</li>
+        <li>Ranked fixes with estimated savings: caching, model routing, prompt and context trimming, batching</li>
+        <li>The top causes of wrong answers, traced through retrieval and prompts on your own failing examples</li>
+        <li>60-minute walkthrough call with your engineers</li>
+      </ul>
+      <a class="btn" data-pay="audit" href="#">Book the audit</a>
+    </div>
+    <div class="plan">
+      <h3>90-minute teardown</h3>
+      <div class="price">$500</div>
+      <small>One live session, paid upfront.</small>
+      <ul>
+        <li>Screen-share review of one pipeline</li>
+        <li>I find the biggest cost and quality problems with you on the call</li>
+        <li>Written notes with next steps within 24 hours</li>
+        <li>The $500 counts toward an audit if you book one within 14 days</li>
+      </ul>
+      <a class="btn alt" data-pay="call" href="#">Book the teardown</a>
+    </div>
+  </div>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>You pay and reply with access.</b> Read-only access to the pipeline code, one week of usage or billing export, and 20 examples of answers that went wrong.</li>
+    <li><b>I work through it.</b> I trace the spend and the failures to specific calls, prompts and retrieval steps. I ask questions by message so you are not pulled into meetings.</li>
+    <li><b>You get the report and the call.</b> Each fix lists what to change, the expected saving or quality gain, and the effort to ship it.</li>
+  </ol>
+
+  <h2>If it isn't useful</h2>
+  <p>If the report does not give you at least three concrete fixes your team can ship, I refund the full fee.</p>
+
+  <h2>Who this is for</h2>
+  <p>Teams with an LLM feature already in production, a model bill that has become a line item someone asks about, or a RAG system that users have stopped trusting. I take two audits a week.</p>
+
+  <footer>
+    Questions before booking: <a data-mail href="#">email me</a>.
+    Past work: <a href="https://github.com/iggym/deterministic-agent-supervisor">Deterministic Agent Supervisor</a>,
+    <a href="https://iggym.github.io/factory-gate/">Factory Gate</a>,
+    <a href="https://iggym.github.io/edge-inference-kit/">Edge inference kit</a>.
+  </footer>
+</main>
+
+<script>
+  // Paste the payment links here. While one is empty, its button opens an email instead.
+  const CONFIG = {
+    audit: "",   // $2,000 payment link
+    call: "",    // $500 payment link
+    email: "jobsiggy@gmail.com",
+  };
+  const subjects = { audit: "Booking the 48-hour LLM audit", call: "Booking the 90-minute teardown" };
+  document.querySelectorAll("[data-pay]").forEach((a) => {
+    const kind = a.dataset.pay;
+    a.href = CONFIG[kind] || `mailto:${CONFIG.email}?subject=${encodeURIComponent(subjects[kind])}`;
+  });
+  document.querySelector("[data-mail]").href =
+    `mailto:${CONFIG.email}?subject=${encodeURIComponent("Question about the LLM audit")}`;
+</script>
+</body>
+</html>
