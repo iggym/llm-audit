@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix my AI-built app | Iggy Mwangi</title>
+<meta name="description" content="Stuck app built with Claude Code, Cursor, Lovable, Bolt or Replit? One blocking problem fixed within 24 hours for $199, or a written answer in 4 hours for $49.">
+<link rel="icon" href="../assets/icon.svg">
+<style>
+  :root {
+    --bg: #fbfaf8; --ink: #17171a; --muted: #5d5d66; --line: #e4e2dd;
+    --card: #ffffff; --accent: #dc2626; --accent-ink: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121214; --ink: #f1f0ee; --muted: #a3a2a8; --line: #2b2b30; --card: #1a1a1d; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 56px 22px 80px; }
+  .who { color: var(--muted); font-size: 15px; margin: 0 0 28px; }
+  h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 18px; }
+  h2 { font-size: 21px; margin: 48px 0 12px; letter-spacing: -0.01em; }
+  p { margin: 0 0 14px; }
+  .lede { font-size: 19px; color: var(--muted); }
+  ul { padding-left: 20px; margin: 0 0 14px; }
+  li { margin-bottom: 6px; }
+  .proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 32px 0 0; }
+  .proof div { border-top: 2px solid var(--ink); padding-top: 10px; }
+  .proof b { display: block; font-size: 26px; letter-spacing: -0.02em; }
+  .proof span { color: var(--muted); font-size: 14px; line-height: 1.35; display: block; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .plan { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; }
+  .plan.main { border-color: var(--ink); }
+  .plan h3 { margin: 0 0 2px; font-size: 18px; }
+  .price { font-size: 34px; font-weight: 650; letter-spacing: -0.02em; margin: 6px 0 2px; }
+  .plan small { color: var(--muted); display: block; margin-bottom: 12px; }
+  .plan ul { font-size: 15.5px; flex: 1; }
+  .btn {
+    display: block; text-align: center; text-decoration: none; font-weight: 600;
+    padding: 13px 16px; border-radius: 9px; margin-top: 10px;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  .btn.alt { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; padding-left: 38px; position: relative; margin-bottom: 12px; }
+  .steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px;
+    border-radius: 50%; border: 1px solid var(--ink); font-size: 14px; font-weight: 600;
+    display: grid; place-items: center;
+  }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  a { color: inherit; }
+  @media (max-width: 600px) { .plans, .proof { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="who">Iggy Mwangi · 25+ years shipping software · about 85 projects</p>
+
+  <h1>Your AI-built app is stuck. I'll get it unstuck today.</h1>
+  <p class="lede">You built it with Claude Code, Cursor, Lovable, Bolt or Replit and now it won't deploy, log in, take a payment or stop looping on the same error. Send it to me. A person who has shipped production systems for 25 years fixes it.</p>
+
+  <h2>Pick one</h2>
+  <div class="plans">
+    <div class="plan main">
+      <h3>Rescue</h3>
+      <div class="price">$199</div>
+      <small>One blocking problem, fixed within 24 hours.</small>
+      <ul>
+        <li>I work in your repo or project directly</li>
+        <li>Deploys, auth, payments, database, broken builds, an agent that keeps undoing its own work</li>
+        <li>You get the fix, plus a short note on what broke and how to keep it from coming back</li>
+        <li>If I can't fix it, you get a full refund</li>
+      </ul>
+      <a class="btn" data-pay="rescue" href="#">Get it fixed</a>
+    </div>
+    <div class="plan">
+      <h3>Unstick</h3>
+      <div class="price">$49</div>
+      <small>Written answer within 4 hours, 8am to 10pm Central.</small>
+      <ul>
+        <li>Send the error, the agent session or a screen recording</li>
+        <li>I send back the root cause and the exact change or prompt to get past it</li>
+        <li>The $49 counts toward a Rescue if you want me to do it for you</li>
+      </ul>
+      <a class="btn alt" data-pay="unstick" href="#">Get unstuck</a>
+    </div>
+  </div>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Pay and reply to the receipt.</b> Tell me what you expected and what happens instead. Add the repo link or project invite.</li>
+    <li><b>I reproduce it.</b> I find the cause before I change anything, so the fix holds.</li>
+    <li><b>You get the fix and the explanation.</b> In plain words, with what to tell your AI tool next time.</li>
+  </ol>
+
+  <h2>What I won't take</h2>
+  <p>Full rebuilds, new features, or anything that needs more than a day. If your problem is bigger than one fix, I'll tell you before I start and refund you.</p>
+
+  <footer>
+    Questions first: <a data-mail href="#">email me</a>.
+    Running an LLM feature in production with a bill problem? See the <a href="../">48-hour audit</a>.
+  </footer>
+</main>
+
+<script>
+  // Paste the payment links here. While one is empty, its button opens an email instead.
+  const CONFIG = { rescue: "", unstick: "", email: "jobsiggy@gmail.com" };
+  const subjects = { rescue: "Rescue: fix my app ($199)", unstick: "Unstick me ($49)" };
+  document.querySelectorAll("[data-pay]").forEach((a) => {
+    const kind = a.dataset.pay;
+    a.href = CONFIG[kind] || `mailto:${CONFIG.email}?subject=${encodeURIComponent(subjects[kind])}`;
+  });
+  document.querySelector("[data-mail]").href =
+    `mailto:${CONFIG.email}?subject=${encodeURIComponent("Question about a fix")}`;
+</script>
+</body>
+</html>
